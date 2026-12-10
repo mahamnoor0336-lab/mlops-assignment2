@@ -44,15 +44,19 @@ jobs:
 
       - name: Show metrics in run summary
         run: |
-          echo "## Model metrics" >> "$GITHUB_STEP_SUMMARY"
-          echo "### Training (train_A)" >> "$GITHUB_STEP_SUMMARY"
-          echo '```json' >> "$GITHUB_STEP_SUMMARY"
-          cat artifacts/model_A_train_metrics.json >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          echo "### Test (test_A)" >> "$GITHUB_STEP_SUMMARY"
-          echo '```json' >> "$GITHUB_STEP_SUMMARY"
-          cat artifacts/model_A_test_A.json >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "## Model metrics"
+            echo "### Training (train_A)"
+            echo '```json'
+            cat artifacts/model_A_train_metrics.json
+            echo ""
+            echo '```'
+            echo "### Test (test_A)"
+            echo '```json'
+            cat artifacts/model_A_test_A.json
+            echo ""
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Run automated tests
         run: python -m pytest -v --junitxml=artifacts/test-results.xml
