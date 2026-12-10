@@ -44,7 +44,7 @@ def test_predict_positive_class(client):
     response = client.post("/predict", json={"x1": 1.5, "x2": 1.2})
     assert response.status_code == 200
     body = response.json()
-    assert body["prediction"] == 0
+    assert body["prediction"] == 1
     assert 0.5 < body["probability"] <= 1.0
 
 
